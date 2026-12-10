@@ -1,5 +1,21 @@
 import __main__
 import jeu
+import time
 
-print("Bonjour. Soyez le bienvenu dans ce jeu : Le mystère du Louvre.\nDans ce jeu, vous enquêterez sur la disparition de quatre bijoux dans la Galerie d'Apollon, à l'aide de quatre mini-jeux.    ")
-nom = input(print("Veuillez à présent s'il vous plaît choisir un nom de détéctive."))
+
+def titre():
+    print("-"*20)
+    print("Le mystère du Louvre")
+    print("-"*20)
+
+
+def main():
+    nom_saisi = ""
+    nom_saisi = input("Saisissez le nom du detective ")
+    detective =  {"nom": nom_saisi, "chapitre": 1, "score": 0, "suspects_identifies": [], "indices_trouves": []}
+    print(detective)
+    print("Préparation de l'enquête...")
+    time.sleep(2)
+    print("L'enquête commence !")
+titre()
+main()
