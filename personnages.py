@@ -13,3 +13,7 @@ def _lire_personnage(nom_fichier):
 
     return tuple(personnage)
 
+VISITEURS = _lire_personnage("data/visiteurs.json")
+EMPLOYES = _lire_personnage("data/employes.json")
+
+CODES =
