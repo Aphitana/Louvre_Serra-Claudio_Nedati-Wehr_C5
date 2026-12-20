@@ -34,4 +34,3 @@ def _generer_partie():
         coupable_principal = random.choice(visiteurs)
         complice_voleur = None
         personne_innocente = None
-    score_de_suspicion_initial =
