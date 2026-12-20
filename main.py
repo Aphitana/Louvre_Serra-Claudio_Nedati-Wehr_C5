@@ -1,5 +1,6 @@
 import __main__
 import jeu
+
 import time
 
 
@@ -19,3 +20,5 @@ def main():
     print("L'enquête commence !")
 titre()
 main()
+
+

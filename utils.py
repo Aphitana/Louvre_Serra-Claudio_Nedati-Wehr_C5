@@ -1,6 +1,7 @@
 import os
 import json
 
+
 def chemin(nom):
     return 'data/'+nom
 
@@ -15,13 +16,13 @@ def ecrire_json(donnees, nom):
         json.dump(donnees, f, ensure_ascii=False, indent=4)
 
 
-def noter_au_journal(message):
-    with open("data/journal_enquete.txt", "a", encoding="utf-8") as fichier:
+def noter_au_journal(message, nom):
+    with open(chemin(nom), "a", encoding="utf-8") as fichier:
         fichier.write(message + "\n")
 
 
-def remplacer_rapport(contenu):
-    with open("data/rapport_final.txt", "w", encoding="utf-8") as fichier:
+def remplacer_rapport(contenu, nom):
+    with open(chemin(nom),  "w", encoding="utf-8") as fichier:
         fichier.write(contenu)
 
 

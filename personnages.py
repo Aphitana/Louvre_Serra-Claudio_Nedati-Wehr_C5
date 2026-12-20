@@ -1,10 +1,8 @@
-import json
+from utils import charger_fichier
 
 
 def _lire_personnages(nom_fichier):
-    fichier = open(nom_fichier, "r", encoding="utf-8")
-    donnees = json.load(fichier)
-    fichier.close()
+    donnees = charger_fichier(nom_fichier)
 
     personnage = []
     for i in donnees:
@@ -13,8 +11,8 @@ def _lire_personnages(nom_fichier):
 
     return tuple(personnage)
 
-VISITEURS = _lire_personnages("data/visiteurs.json")
-EMPLOYES = _lire_personnages("data/employes.json")
+VISITEURS = _lire_personnages("visiteurs.json")
+EMPLOYES = _lire_personnages("employes.json")
 
 CODES = {}
 for code, nom, _ in VISITEURS:
@@ -22,3 +20,6 @@ for code, nom, _ in VISITEURS:
 for code, nom, _ in EMPLOYES:
     CODES[code] = nom
 
+print(VISITEURS)
+print(EMPLOYES)
+print(CODES)
