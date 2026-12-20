@@ -1,4 +1,4 @@
-import utils
+from utils import charger_fichier
 import personnages
 
 def choisir_indices(type_affaire):
@@ -8,3 +8,4 @@ def choisir_indices(type_affaire):
     if type_affaire == "mise_en_scene":
         liste.append("I08")
     return liste
+
