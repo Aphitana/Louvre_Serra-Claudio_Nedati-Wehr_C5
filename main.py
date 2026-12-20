@@ -1,5 +1,5 @@
 import __main__
-import jeu
+from jeu import debuter_enquete
 
 import time
 
@@ -12,12 +12,14 @@ def titre():
 
 def main():
     nom_saisi = ""
-    nom_saisi = input("Saisissez le nom du detective ")
+    nom_saisi = input("Saisissez le nom du detective : ").strip()
+    while nom_saisi == "":
+        nom_saisi = input("Saisissez le nom du detective : ").strip()
     detective =  {"nom": nom_saisi, "chapitre": 1, "score": 0, "suspects_identifies": [], "indices_trouves": []}
-    print(detective)
-    print("Préparation de l'enquête...")
-    time.sleep(2)
-    print("L'enquête commence !")
-titre()
+    titre()
+    print("Préparation de l'enquête...", "\n")
+    time.sleep(5)
+    print(f"L'enquête commence, Détective {nom_saisi} !", "\n")
+    debuter_enquete(detective)
 main()
 

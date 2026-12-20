@@ -3,10 +3,11 @@ import time
 from utils import charger_fichier, noter_au_journal, ecrire_json
 from personnages import VISITEURS, EMPLOYES, CODES
 from sauvegarde import verifier, charger, sauvegarder, effacer
+from indices import choisir_indices
 
 
 def entrer():
-    input("appuyer sur entrer pour commencer")
+    input("Appuyer sur entrer pour continuer...  ")
 
 def _generer_partie():
     types = ["voleur_unique", "voleur_complice", "mise_en_scene", "faux_vol"]
@@ -62,21 +63,41 @@ def _afficher_etat(detective, verite):
 def _chapitre1(detective, contexte, verite):
     print("="*65)
     print("CHAPITRE 1 — DÉCOUVERTE DU VOL")
-    print("="*65)
-    print("")
+    print("="*65, "\n")
     print("Paris, 8 h 05. Une nuit froide de mars vient de s'achever."
           " Le téléphone sonne : le directeur du musée du Louvre est au bout du fil.")
     print(f"« Détective {detective['nom']}, il faut venir immédiatement ! Cette nuit, la Galerie"
-          f" d'Apollon a été dérobée. Quatre pièces majeures ont disparu »")
-    print('')
+          f" d'Apollon a été dérobée. Quatre pièces majeures ont disparu »", "\n")
     print("Liste des pièces disparues")
     bijoux = charger_fichier("objets_voles.json")
     for bijou in bijoux:
         print(f"  • {bijou['id']} — {bijou['nom']} — vitrine {bijou['vitrine']}, {bijou['emplacement']} — {bijou['valeur_estimee']} €  ")
-    print(f"Valeur totale estimée : {verite['vol_au_depart']}")
-    print("")
+    print(f"Valeur totale estimée : {verite['vol_au_depart']}", "\n")
     print("Vous gagnez la Galerie d'Apollon : quatre vitrines vides, un sas d'alarme"
           " neutralisé, et un personnel sous le choc. L'enquête commence. ")
     noter_au_journal('fin du chapitre 1')
     detective['chapitre'] = 2
     entrer()
+
+def debuter_enquete(detective):
+    reprendre = False
+    if verifier():
+        reponse = input("Voulez vous reprendre la partie ? OUI ou NON : ").strip().lower()
+        while reponse not in ['oui', 'non']:
+            reponse = input("Voulez vous reprendre la partie ? OUI ou NON : ").strip().lower()
+        if reponse == 'oui':
+            reprendre = True
+
+    if reprendre:
+        detective, contexte, verite = charger()
+    else:
+        verite = _generer_partie()
+        contexte = {"interroges": []}
+    if detective['chapitre'] == 1:
+        _chapitre1(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+
+
+def _relever_indice(detective, code, verite):
+    if code in choisir_indices(verite["type_affaire"]) and code not in detective['indices_trouves']:
+        detective['indices_trouves'].append(code)

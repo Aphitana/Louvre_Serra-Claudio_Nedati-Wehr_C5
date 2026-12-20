@@ -19,7 +19,3 @@ for code, nom, _ in VISITEURS:
     CODES[code] = nom
 for code, nom, _ in EMPLOYES:
     CODES[code] = nom
-
-print(VISITEURS)
-print(EMPLOYES)
-print(CODES)
