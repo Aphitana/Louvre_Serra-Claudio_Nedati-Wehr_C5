@@ -1,7 +1,7 @@
 import random
 import time
 from utils import charger_fichier, noter_au_journal, ecrire_json
-from personnages import VISITEURS, EMPLOYES
+from personnages import VISITEURS, EMPLOYES, CODES
 from sauvegarde import verifier, charger, sauvegarder, effacer
 
 
@@ -50,4 +50,33 @@ def _generer_partie():
     return verite
 
 def _afficher_etat(detective, verite):
-    detective = {}
+    print("--- État de l'enquête — " + f"Chapitre {detective['chapitre']}" + " ---")
+    print(f"Score du détective : {detective['score']}")
+    noms = []
+    for code in detective['suspects_identifies']:
+        noms.append(CODES[code])
+    print(f"Suspects identifiés ({len(detective['suspects_identifies'])}/7) : {', '.join(noms)}")
+    print(f"Indices trouvés ({len(detective['indices_trouves'])}/7) : {', '.join(detective['indices_trouves'])}")
+
+
+def _chapitre1(detective, contexte, verite):
+    print("="*65)
+    print("CHAPITRE 1 — DÉCOUVERTE DU VOL")
+    print("="*65)
+    print("")
+    print("Paris, 8 h 05. Une nuit froide de mars vient de s'achever."
+          " Le téléphone sonne : le directeur du musée du Louvre est au bout du fil.")
+    print(f"« Détective {detective['nom']}, il faut venir immédiatement ! Cette nuit, la Galerie"
+          f" d'Apollon a été dérobée. Quatre pièces majeures ont disparu »")
+    print('')
+    print("Liste des pièces disparues")
+    bijoux = charger_fichier("objets_voles.json")
+    for bijou in bijoux:
+        print(f"  • {bijou['id']} — {bijou['nom']} — vitrine {bijou['vitrine']}, {bijou['emplacement']} — {bijou['valeur_estimee']} €  ")
+    print(f"Valeur totale estimée : {verite['vol_au_depart']}")
+    print("")
+    print("Vous gagnez la Galerie d'Apollon : quatre vitrines vides, un sas d'alarme"
+          " neutralisé, et un personnel sous le choc. L'enquête commence. ")
+    noter_au_journal('fin du chapitre 1')
+    detective['chapitre'] = 2
+    entrer()
